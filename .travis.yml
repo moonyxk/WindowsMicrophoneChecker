@@ -1,0 +1,10 @@
+version: ~> 1.0
+os: windows
+language: shell
+
+install:
+  - choco install dotnet-8.0-sdk --yes --no-progress
+
+script:
+  - powershell -NoProfile -Command '& "$env:ProgramFiles\dotnet\dotnet.exe" restore WindowsMicrophoneChecker.csproj; exit $LASTEXITCODE'
+  - powershell -NoProfile -Command '& "$env:ProgramFiles\dotnet\dotnet.exe" build WindowsMicrophoneChecker.csproj --configuration Release --no-restore; exit $LASTEXITCODE'
